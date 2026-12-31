@@ -15,7 +15,7 @@ This independent community project is not affiliated with ULTIMEA. The original 
 
 Always use one controller per soundbar. The guided wizard reads and observes unknown models; it never guesses SET commands or sends diagnostic data automatically.
 
-[Installation guide](https://smarthomewithme.com/ultimea-aura-a30-home-assistant/) (publishing pending physical validation).
+[Installation guide](https://smarthomewithme.com/ultimea-soundbars-home-assistant/) (publishing pending physical validation).
 The [browser installer](https://smarthomewithme.github.io/shwm-ultimea/) is served from GitHub Pages. It uses the separate [local provisioning firmware](esphome/browser-install.yaml), with USB-only Wi-Fi setup and unique native HA encryption keys. Public firmware is available through the installer; physical validation of this installation path is pending. Do not flash a working production proxy or receiver.
 
 For the HA integration, add this repository as a custom Marketplace/HACS integration repository, install SHWM ULTIMEA and restart HA. Manual installation remains available.
