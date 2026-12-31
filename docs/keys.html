@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>ESPHome key generator | SHWM ULTIMEA</title><link rel="stylesheet" href="style.css"></head>
+<body><main><h1>Generate ESPHome credentials</h1><p>Generate a unique API encryption key and OTA password for a new ESP32. Nothing is sent to a server.</p><button type="button" id="generate">Generate both keys</button>
+<label>API encryption key (32 bytes, Base64)<input id="api" readonly autocomplete="off" spellcheck="false" aria-label="API encryption key"></label>
+<div class="actions"><button type="button" id="copy-api" disabled>Copy API key</button></div>
+<label>OTA password (48 characters)<input id="ota" readonly autocomplete="off" spellcheck="false" aria-label="OTA password"></label>
+<div class="actions"><button type="button" id="copy-ota" disabled>Copy OTA password</button><button type="button" id="copy-yaml" disabled>Copy both as YAML</button></div>
+<textarea id="yaml" aria-label="Generated YAML" rows="3" readonly hidden></textarea>
+<p class="notice" id="status" role="status" aria-live="polite">Keep the same credentials after flashing your ESP32. Do not generate replacements for an existing controller without planning the key change.</p>
+<noscript>JavaScript is required to generate keys locally. Use the official ESPHome API generator and a password manager instead.</noscript>
+</main><script src="keys.js"></script></body></html>
