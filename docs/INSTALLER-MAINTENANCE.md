@@ -6,3 +6,5 @@ The Page presents the Bluetooth integration and dedicated ESP32 options. The lat
 The release pointer starts disabled. Never set public=true until the exact factory image has passed physical hardware validation and the maintainer has approved public installation. Put the merged factory image at docs/firmware/<version>/firmware.factory.bin and update release.json atomically with the actual SHA-256 and version. Flashing downloads and checks the image before exposing the ESP Web Tools button. No managed BLE Lab enrollment, remote telemetry or firmware tokens are required. The beta source is already public; no firmware binary is distributed yet.
 
 The USB setup currently supports the 0.3.x SHWML protocol starting with 0.3.1. Test any changed protocol and UI together before public activation. The article URL remains unchanged for subsequent releases.
+
+Maintainer test: open `flash.html?test=1` while public=false and select a locally supplied exact candidate bundle. The local factory image is checksum-verified; no firmware is served publicly. After flashing, use setup.html. The same browser engine is used for the eventual public installation.
