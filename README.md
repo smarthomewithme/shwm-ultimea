@@ -1,8 +1,10 @@
+<p align="center"><img src="docs/shwm-logo.webp" alt="Smart Home With Me" width="170"></p>
+
 # SHWM ULTIMEA — local soundbar control for Home Assistant
 
 Designed for ULTIMEA soundbars with Bluetooth app control. The integration automatically detects supported features. If your model is not yet fully supported, use our guided setup wizard.
 
-**Development preview 0.3.1: compiled and tested with mocked transports, not a fully hardware-accepted public firmware release. Use a spare ESP32.**
+**Version 0.3.1:** compiled and tested with mocked transports. Physical validation of the new browser installation path is pending. Use a spare ESP32.
 
 This independent community project is not affiliated with ULTIMEA. The original owner-tested Aura A30 V49 profile is our starting point. The current model registry covers 24 names with 12 evidence-scoped control profiles; support varies with the model, firmware and function.
 
@@ -14,7 +16,7 @@ This independent community project is not affiliated with ULTIMEA. The original 
 Always use one controller per soundbar. The guided wizard reads and observes unknown models; it never guesses SET commands or sends diagnostic data automatically.
 
 [Installation guide](https://smarthomewithme.com/ultimea-aura-a30-home-assistant/) (publishing pending physical validation).
-The [browser installer](https://smarthomewithme.github.io/shwm-ultimea/) is served from GitHub Pages (setup in progress; public firmware disabled until hardware validation). It uses the separate [local provisioning firmware](esphome/browser-install.yaml), with USB-only Wi-Fi setup and unique native HA encryption keys. Public browser firmware is pending physical validation; do not flash a working production proxy or receiver.
+The [browser installer](https://smarthomewithme.github.io/shwm-ultimea/) is served from GitHub Pages. It uses the separate [local provisioning firmware](esphome/browser-install.yaml), with USB-only Wi-Fi setup and unique native HA encryption keys. Public firmware is available through the installer; physical validation of this installation path is pending. Do not flash a working production proxy or receiver.
 
 For the HA integration, add this repository as a custom Marketplace/HACS integration repository, install SHWM ULTIMEA and restart HA. Manual installation remains available.
 

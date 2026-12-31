@@ -1,5 +1,5 @@
 {
-  "public": false,
+  "public": true,
   "version": "0.3.1",
   "sha256": "8b185845189e4d2658b4f18f0b9c0f7027058c45dd2910eae16ecab4587c289f"
 }
