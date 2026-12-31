@@ -4,7 +4,7 @@
 
 Designed for ULTIMEA soundbars with Bluetooth app control. The integration automatically detects supported features. If your model is not yet fully supported, use our guided setup wizard.
 
-**Version 0.3.1:** compiled and tested with mocked transports. Physical validation of the new browser installation path is pending. Use a spare ESP32.
+**Home Assistant integration 0.3.0 (HA 2026.12 or newer), browser firmware 0.3.1:** compiled firmware and mocked transport tests are available. Physical validation of the new browser installation path is pending. Use a spare ESP32.
 
 This independent community project is not affiliated with ULTIMEA. The original owner-tested Aura A30 V49 profile is our starting point. The current model registry covers 24 names with 12 evidence-scoped control profiles; support varies with the model, firmware and function.
 
@@ -18,7 +18,7 @@ Always use one controller per soundbar. The guided wizard reads and observes unk
 [Installation guide](https://smarthomewithme.com/ultimea-soundbars-home-assistant/) (publishing pending physical validation).
 The [browser installer](https://smarthomewithme.github.io/shwm-ultimea/) is served from GitHub Pages. It uses the separate [local provisioning firmware](esphome/browser-install.yaml), with USB-only Wi-Fi setup and unique native HA encryption keys. Public firmware is available through the installer; physical validation of this installation path is pending. Do not flash a working production proxy or receiver.
 
-For the HA integration, add this repository as a custom Marketplace/HACS integration repository, install SHWM ULTIMEA and restart HA. Manual installation remains available.
+For the HA integration, [open SHWM ULTIMEA in Home Assistant Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=smarthomewithme&repository=shwm-ultimea&category=integration). When prompted, connect GitHub, add the custom integration repository and choose Install. Restart HA if requested; then follow the setup wizard. Manual installation remains available.
 
 ## Source and notices
 
