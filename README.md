@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/shwm-logo.webp" alt="Smart Home With Me" width="170"></p>
+<p align="center"><img src="docs/shwm-logo.webp" alt="Smart Home With Me" width="100"></p>
 
 # SHWM ULTIMEA — local soundbar control for Home Assistant
 
