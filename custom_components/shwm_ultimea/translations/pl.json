@@ -1,0 +1,68 @@
+{
+  "title": "SHWM ULTIMEA",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Połącz soundbar",
+        "description": "Wybierz jeden sposób połączenia dla soundbara. Wyłącz drugi sterownik przed konfiguracją. Bluetooth wykorzystuje adapter HA lub aktywne BT Proxy. Osobny ESP32 działa przez natywne ESPHome.",
+        "data": {
+          "connection": "Sposób połączenia"
+        }
+      },
+      "ble": {
+        "title": "Wybierz soundbar",
+        "description": "Włącz soundbar i zamknij aplikację telefonu. Wybierz urządzenie. Model i oprogramowanie zostaną odczytane przed udostępnieniem sterowania.",
+        "data": {
+          "device": "Soundbar"
+        }
+      },
+      "ble_retry": {
+        "title": "Wyszukaj soundbar",
+        "description": "Włącz soundbar, zamknij jego aplikację i upewnij się, że aktywny Bluetooth Proxy lub adapter znajduje się w zasięgu. Kliknij dalej, aby odświeżyć."
+      },
+      "esp_install": {
+        "title": "Zainstaluj osobny ESP32",
+        "description": "Otwórz poradnik instalacji SHWM w Chrome albo Edge. Użyj instalatora gdy dostępne będzie wydanie przetestowane sprzętowo lub skompiluj kod deweloperski. Wgraj kod na dedykowaną obsługiwaną płytkę, skonfiguruj Wi-Fi i wybierz soundbar. Dodaj wykryte ESPHome w HA z indywidualnym kluczem. Nie nadpisuj działającego proxy. Dla nowych modeli użyj opcji kalibracji instalatora deweloperskiego. Poradnik: {installer}. Wróć po dodaniu urządzenia ESPHome.",
+        "data": {}
+      },
+      "esp32": {
+        "title": "Wybierz kontroler ESPHome",
+        "description": "Wybierz natywne urządzenie SHWM ULTIMEA. Ta metoda nie otwiera drugiego połączenia Bluetooth.",
+        "data": {
+          "device": "Urządzenie ESPHome"
+        }
+      },
+      "esp_identify": {
+        "title": "Odczytaj soundbar przez ESP32",
+        "description": "Włącz soundbar, zamknij aplikację telefonu i kliknij dalej. ESP32 wykona odczyt identyfikacji i możliwości urządzenia."
+      },
+      "calibrate": {
+        "title": "Konfiguracja nowego modelu: {model}",
+        "description": "{instruction} Następnie wybierz odczyt. Kreator tylko obserwuje, nie wysyła niepotwierdzonych komend. Opcjonalne funkcje można pominąć.",
+        "data": {
+          "action": "Następny krok"
+        }
+      },
+      "restore": {
+        "title": "Przywróć ustawienie",
+        "description": "Przywróć pilotem poprzednią wartość funkcji {field}, a następnie kliknij dalej. Kreator potwierdzi wynik niezależnym odczytem."
+      },
+      "finish": {
+        "title": "Model rozpoznany",
+        "description": "Potwierdzono {count} zmian i przywróceń. Zakończ, aby dodać statusy urządzenia. Raport pozostaje lokalny w pobieraniu diagnostyki. Sterowanie nie odblokowuje się automatycznie."
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie udało się odczytać soundbara. Sprawdź zasilanie, zasięg BT i inne sterowniki.",
+      "not_found": "Nie znaleziono odpowiedniego urządzenia.",
+      "wake_soundbar": "Włącz soundbar pilotem.",
+      "change_not_observed": "Nie wykryto oczekiwanej zmiany. Sprawdź poprzednią wartość albo pomiń krok.",
+      "restore_not_observed": "Nie potwierdzono poprzedniej wartości. Przywróć ją i spróbuj ponownie."
+    },
+    "abort": {
+      "already_configured": "To połączenie jest już skonfigurowane.",
+      "already_in_progress": "Konfiguracja tego urządzenia już trwa.",
+      "not_found": "Urządzenie nie jest już widoczne."
+    }
+  }
+}

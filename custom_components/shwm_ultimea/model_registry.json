@@ -1,0 +1,1774 @@
+{
+  "schema": 1,
+  "revision": "2026.12.31.1",
+  "models": [
+    {
+      "key": "aura_a30_v49",
+      "model": "Aura A30",
+      "firmware": 49,
+      "protocol": 1,
+      "status": "shwm_verified",
+      "reported_features": [
+        "power",
+        "volume",
+        "mute",
+        "source",
+        "mode",
+        "prompt",
+        "brightness",
+        "screen",
+        "wait",
+        "custom_eq",
+        "presets"
+      ],
+      "notes": "Owner accepted ESP 0.2.9. HA BLE path not physically accepted. Retain the SHWM raw scale 0\u201340; external display scale is not interchangeable.",
+      "source": {
+        "project": "SHWM ULTIMEA",
+        "evidence": "SHWM physical or community observation; private raw diagnostic records excluded"
+      },
+      "control": {
+        "transport": "common_v1",
+        "capabilities_hex": "000101000000010101000000010000010100",
+        "fields": {
+          "power": {
+            "get": 13,
+            "set": 9,
+            "min": 0,
+            "max": 1
+          },
+          "volume": {
+            "get": 7,
+            "set": 3,
+            "min": 0,
+            "max": 40
+          },
+          "mute": {
+            "get": 14,
+            "set": 10,
+            "min": 0,
+            "max": 1
+          },
+          "source": {
+            "get": 6,
+            "set": 2,
+            "min": 1,
+            "max": 4,
+            "labels": {
+              "1": "Optical",
+              "2": "Bluetooth",
+              "3": "AUX",
+              "4": "USB"
+            }
+          },
+          "mode": {
+            "get": 8,
+            "set": 4,
+            "min": 1,
+            "max": 6,
+            "labels": {
+              "1": "Movie",
+              "2": "Music",
+              "3": "Voice",
+              "4": "Sport",
+              "5": "Night",
+              "6": "Game"
+            }
+          },
+          "prompt": {
+            "get": 10,
+            "set": 6,
+            "min": 0,
+            "max": 3
+          },
+          "brightness": {
+            "get": 15,
+            "set": 12,
+            "min": 0,
+            "max": 5
+          },
+          "screen": {
+            "get": 12,
+            "set": 8,
+            "min": 0,
+            "max": 3
+          },
+          "wait": {
+            "get": 11,
+            "set": 7,
+            "min": 0,
+            "max": 5
+          }
+        },
+        "eq": {
+          "frequencies": [
+            31,
+            62,
+            125,
+            250,
+            500,
+            1000,
+            2000,
+            4000,
+            8000,
+            16000
+          ],
+          "profiles": [
+            7,
+            8
+          ],
+          "raw_min": -60,
+          "raw_max": 60,
+          "step": 5,
+          "custom_entry": 8
+        },
+        "mute_on": 0
+      }
+    },
+    {
+      "key": "poseidon_m60_v23",
+      "model": "Poseidon M60",
+      "firmware": 23,
+      "protocol": 1,
+      "status": "external_capture",
+      "reported_features": [
+        "power_off",
+        "volume",
+        "mute",
+        "source",
+        "mode"
+      ],
+      "notes": "Captured readable/writable controls. Raw 32 ceiling is conservative, not a measured physical maximum; relative only until verified.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "bc5efceee4b0a5cce09b1c7d7929ed43e373db76",
+        "path": "docs/PROTOCOL.md",
+        "license": "MIT",
+        "fixture": "poseidon_m60_diagnostic.json"
+      },
+      "control": {
+        "transport": "common_v1",
+        "fields": {
+          "power": {
+            "get": 13,
+            "set": 9,
+            "min": 0,
+            "max": 0
+          },
+          "volume": {
+            "get": 7,
+            "set": 3,
+            "min": 0,
+            "max": 32,
+            "relative_only": true,
+            "increase_ceiling": 32
+          },
+          "mute": {
+            "get": 14,
+            "set": 10,
+            "min": 0,
+            "max": 1
+          },
+          "source": {
+            "get": 6,
+            "set": 2,
+            "min": 1,
+            "max": 16,
+            "labels": {
+              "16": "eARC",
+              "1": "Optical",
+              "2": "Bluetooth",
+              "4": "USB"
+            },
+            "values": [
+              1,
+              2,
+              4,
+              16
+            ]
+          },
+          "mode": {
+            "get": 8,
+            "set": 4,
+            "min": 1,
+            "max": 8,
+            "labels": {
+              "1": "Movie",
+              "2": "Music",
+              "3": "Voice",
+              "4": "Sport",
+              "5": "Night",
+              "6": "Game",
+              "8": "Custom"
+            },
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8
+            ]
+          }
+        },
+        "mute_on": 0,
+        "volume_max_unknown": true,
+        "capability_min_length": 17,
+        "capabilities_hex": "0001010101000100010100000100000101010101010001010100",
+        "firmware_scope": "exact",
+        "curve_modes": [
+          8
+        ]
+      }
+    },
+    {
+      "key": "aura_a60_pro_v57",
+      "model": "Aura A60 Pro",
+      "firmware": 57,
+      "protocol": 1,
+      "status": "external_read_only",
+      "reported_features": [
+        "power",
+        "volume",
+        "mute",
+        "source",
+        "mode",
+        "brightness",
+        "screen",
+        "prompt",
+        "wait"
+      ],
+      "notes": "No setters qualified.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "bc5efceee4b0a5cce09b1c7d7929ed43e373db76",
+        "path": "docs/PROTOCOL.md",
+        "license": "MIT"
+      },
+      "read_only": {
+        "capabilities_hex": "00010001010001010101000001000001010101010100000101",
+        "fields": {
+          "mute": 14,
+          "prompt": 10,
+          "brightness": 15,
+          "screen": 12,
+          "standby": 23
+        }
+      }
+    },
+    {
+      "key": "aura_a40_v56",
+      "model": "Aura A40",
+      "firmware": 56,
+      "protocol": 1,
+      "status": "external_read_only",
+      "reported_features": [
+        "power",
+        "volume",
+        "mute",
+        "source",
+        "mode",
+        "brightness",
+        "screen",
+        "prompt"
+      ],
+      "notes": "No setters qualified.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "bc5efceee4b0a5cce09b1c7d7929ed43e373db76",
+        "path": "docs/PROTOCOL.md",
+        "license": "MIT"
+      },
+      "read_only": {
+        "capabilities_hex": "000101000000010101000000010000010100",
+        "fields": {
+          "mute": 14,
+          "prompt": 10,
+          "brightness": 15,
+          "screen": 12
+        }
+      }
+    },
+    {
+      "key": "poseidon_d70_v50",
+      "model": "Poseidon D70",
+      "firmware": 50,
+      "protocol": 1,
+      "status": "external_capture",
+      "reported_features": [
+        "power_off",
+        "volume",
+        "mute",
+        "source"
+      ],
+      "notes": "Capture-backed exact V50. Only power-off, volume, mute and five inputs. Off may disconnect before independent GET; never invent state.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "bc5efceee4b0a5cce09b1c7d7929ed43e373db76",
+        "path": "docs/PROTOCOL.md",
+        "license": "MIT",
+        "fixture": "d70_pcap_evidence.json"
+      },
+      "control": {
+        "transport": "common_v1",
+        "fields": {
+          "power": {
+            "get": 13,
+            "set": 9,
+            "min": 0,
+            "max": 0
+          },
+          "volume": {
+            "get": 7,
+            "set": 3,
+            "min": 0,
+            "max": 100
+          },
+          "mute": {
+            "get": 14,
+            "set": 10,
+            "min": 0,
+            "max": 1
+          },
+          "source": {
+            "get": 6,
+            "set": 2,
+            "min": 0,
+            "max": 4,
+            "labels": {
+              "0": "ARC",
+              "1": "Optical",
+              "2": "Bluetooth",
+              "3": "AUX",
+              "4": "USB"
+            },
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        "mute_on": 0,
+        "volume_max_unknown": false,
+        "capability_min_length": 17,
+        "capabilities_hex": "0001000001000101010000000100000100",
+        "firmware_scope": "exact"
+      }
+    },
+    {
+      "key": "apollo_s90_v14",
+      "model": "Apollo S90",
+      "firmware": 14,
+      "protocol": 1,
+      "status": "shwm_observed",
+      "reported_features": [
+        "power",
+        "volume",
+        "mute",
+        "source",
+        "mode",
+        "brightness",
+        "prompt",
+        "screen",
+        "wait"
+      ],
+      "notes": "Three sessions; 222 valid frames, no verified SET; target for private qualification.",
+      "source": {
+        "project": "SHWM ULTIMEA",
+        "evidence": "SHWM physical or community observation; private raw diagnostic records excluded"
+      }
+    },
+    {
+      "key": "poseidon_m20_v4",
+      "model": "Poseidon M20",
+      "firmware": 4,
+      "protocol": 1,
+      "status": "shwm_observed",
+      "reported_features": [
+        "power",
+        "volume",
+        "mute",
+        "source",
+        "mode"
+      ],
+      "notes": "Separate from M20 Pro V17; do not infer compatibility.",
+      "source": {
+        "project": "SHWM ULTIMEA",
+        "evidence": "SHWM physical or community observation; private raw diagnostic records excluded"
+      }
+    },
+    {
+      "key": "poseidon_d80_boom",
+      "model": "Poseidon D80 Boom",
+      "firmware": null,
+      "protocol": 1,
+      "status": "external_hardware",
+      "reported_features": [
+        "power",
+        "volume",
+        "mute",
+        "source",
+        "mode",
+        "brightness",
+        "screen",
+        "prompt",
+        "wait",
+        "xupmix",
+        "custom_eq",
+        "style"
+      ],
+      "notes": "Upstream hardware model-level verified. Exact live name only, common-v1 and capability shape. Never enable X-Upmix on non-Boom. Advanced controls require distinct transaction paths.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "bc5efceee4b0a5cce09b1c7d7929ed43e373db76",
+        "path": "docs/PROTOCOL.md",
+        "license": "MIT",
+        "fixture": "d80_style_capture.json"
+      },
+      "control": {
+        "transport": "common_v1",
+        "fields": {
+          "power": {
+            "get": 13,
+            "set": 9,
+            "min": 0,
+            "max": 1
+          },
+          "volume": {
+            "get": 7,
+            "set": 3,
+            "min": 0,
+            "max": 100
+          },
+          "mute": {
+            "get": 14,
+            "set": 10,
+            "min": 0,
+            "max": 1
+          },
+          "source": {
+            "get": 6,
+            "set": 2,
+            "min": 1,
+            "max": 16,
+            "labels": {
+              "16": "eARC",
+              "1": "Optical",
+              "2": "Bluetooth",
+              "3": "AUX",
+              "4": "USB",
+              "5": "HDMI"
+            },
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              16
+            ],
+            "read_aliases": {
+              "0": 16
+            }
+          },
+          "mode": {
+            "get": 8,
+            "set": 4,
+            "min": 1,
+            "max": 8,
+            "labels": {
+              "1": "Movie",
+              "2": "Music",
+              "3": "Voice",
+              "4": "Sport",
+              "5": "Night",
+              "6": "Game",
+              "7": "Custom EQ",
+              "8": "Style"
+            },
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "prompt": {
+            "get": 10,
+            "set": 6,
+            "min": 0,
+            "max": 3
+          },
+          "brightness": {
+            "get": 15,
+            "set": 12,
+            "min": 0,
+            "max": 5
+          },
+          "screen": {
+            "get": 12,
+            "set": 8,
+            "min": 0,
+            "max": 3
+          }
+        },
+        "mute_on": 0,
+        "volume_max_unknown": false,
+        "capability_min_length": 17,
+        "capabilities_hex": null,
+        "firmware_scope": "model_level",
+        "advanced_evidence": [
+          "custom_eq",
+          "style",
+          "xupmix"
+        ],
+        "extensions": [
+          "custom_eq",
+          "style",
+          "xupmix",
+          "standby"
+        ],
+        "external_eq_profile": 7,
+        "curve_modes": [
+          7,
+          8
+        ],
+        "style_family": "standard"
+      }
+    },
+    {
+      "key": "poseidon_r3t_v35",
+      "model": "Poseidon R3T",
+      "firmware": 35,
+      "protocol": 1,
+      "status": "external_hardware",
+      "reported_features": [
+        "relative_volume",
+        "source",
+        "mode"
+      ],
+      "notes": "Relative volume only. Exact V35 and 37 ability bytes; unconfirmed mute not enabled.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "bc5efceee4b0a5cce09b1c7d7929ed43e373db76",
+        "path": "docs/PROTOCOL.md",
+        "license": "MIT",
+        "fixture": "poseidon_r3t_v35_diagnostic.json"
+      },
+      "control": {
+        "transport": "common_v1",
+        "fields": {
+          "volume": {
+            "get": 7,
+            "set": 3,
+            "min": 0,
+            "max": 100,
+            "relative_only": true,
+            "increase_ceiling": 100
+          },
+          "source": {
+            "get": 6,
+            "set": 2,
+            "min": 0,
+            "max": 4,
+            "labels": {
+              "0": "ARC",
+              "1": "Optical",
+              "2": "Bluetooth",
+              "4": "USB"
+            },
+            "values": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          "mode": {
+            "get": 8,
+            "set": 4,
+            "min": 1,
+            "max": 6,
+            "labels": {
+              "1": "Movie",
+              "2": "Music",
+              "3": "Voice",
+              "4": "Sport",
+              "5": "Night",
+              "6": "Game"
+            },
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "power": {
+            "get": 13,
+            "min": 0,
+            "max": 1
+          }
+        },
+        "mute_on": 0,
+        "volume_max_unknown": false,
+        "capability_min_length": 17,
+        "capabilities_hex": "00010000010001000100000001000001000101010000000100000100640000000000000000",
+        "firmware_scope": "exact"
+      }
+    },
+    {
+      "key": "poseidon_m100_v18",
+      "model": "Poseidon M100",
+      "firmware": 18,
+      "protocol": 1,
+      "status": "external_hardware",
+      "reported_features": [
+        "power_off",
+        "volume",
+        "mute",
+        "source",
+        "mode",
+        "xupmix",
+        "tone",
+        "surround"
+      ],
+      "notes": "V18 common transport; no wake. Custom curve is observation-only.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "bc5efceee4b0a5cce09b1c7d7929ed43e373db76",
+        "path": "docs/PROTOCOL.md",
+        "license": "MIT",
+        "fixture": "poseidon_m100_followup.json"
+      },
+      "control": {
+        "transport": "common_v1",
+        "fields": {
+          "power": {
+            "get": 13,
+            "set": 9,
+            "min": 0,
+            "max": 0
+          },
+          "volume": {
+            "get": 7,
+            "set": 3,
+            "min": 0,
+            "max": 100
+          },
+          "mute": {
+            "get": 14,
+            "set": 10,
+            "min": 0,
+            "max": 1
+          },
+          "source": {
+            "get": 6,
+            "set": 2,
+            "min": 1,
+            "max": 16,
+            "labels": {
+              "16": "eARC",
+              "1": "Optical",
+              "2": "Bluetooth",
+              "4": "USB"
+            },
+            "values": [
+              1,
+              2,
+              4,
+              16
+            ]
+          },
+          "mode": {
+            "get": 8,
+            "set": 4,
+            "min": 1,
+            "max": 6,
+            "labels": {
+              "1": "Movie",
+              "2": "Music",
+              "3": "Voice",
+              "4": "Sport",
+              "5": "Night",
+              "6": "Game"
+            },
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        "mute_on": 0,
+        "volume_max_unknown": false,
+        "capability_min_length": 17,
+        "capabilities_hex": "0001000101000100010100000100000100010101010001010100010064030000000000000000000000",
+        "firmware_scope": "exact",
+        "advanced_evidence": [
+          "tone",
+          "surround",
+          "xupmix"
+        ],
+        "extensions": [
+          "tone",
+          "surround",
+          "xupmix"
+        ]
+      }
+    },
+    {
+      "key": "poseidon_d80",
+      "model": "Poseidon D80",
+      "firmware": null,
+      "protocol": 1,
+      "status": "external_hardware",
+      "reported_features": [
+        "power",
+        "volume",
+        "mute",
+        "source",
+        "mode",
+        "brightness",
+        "screen",
+        "prompt",
+        "wait",
+        "custom_eq",
+        "style"
+      ],
+      "notes": "Upstream hardware model-level verified. Exact live name only, common-v1 and capability shape. Never enable X-Upmix on non-Boom. Advanced controls require distinct transaction paths.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "bc5efceee4b0a5cce09b1c7d7929ed43e373db76",
+        "path": "docs/PROTOCOL.md",
+        "license": "MIT",
+        "fixture": "d80_style_capture.json"
+      },
+      "control": {
+        "transport": "common_v1",
+        "fields": {
+          "power": {
+            "get": 13,
+            "set": 9,
+            "min": 0,
+            "max": 1
+          },
+          "volume": {
+            "get": 7,
+            "set": 3,
+            "min": 0,
+            "max": 100
+          },
+          "mute": {
+            "get": 14,
+            "set": 10,
+            "min": 0,
+            "max": 1
+          },
+          "source": {
+            "get": 6,
+            "set": 2,
+            "min": 1,
+            "max": 16,
+            "labels": {
+              "16": "eARC",
+              "1": "Optical",
+              "2": "Bluetooth",
+              "3": "AUX",
+              "4": "USB",
+              "5": "HDMI"
+            },
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              16
+            ],
+            "read_aliases": {
+              "0": 16
+            }
+          },
+          "mode": {
+            "get": 8,
+            "set": 4,
+            "min": 1,
+            "max": 8,
+            "labels": {
+              "1": "Movie",
+              "2": "Music",
+              "3": "Voice",
+              "4": "Sport",
+              "5": "Night",
+              "6": "Game",
+              "7": "Custom EQ",
+              "8": "Style"
+            },
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "prompt": {
+            "get": 10,
+            "set": 6,
+            "min": 0,
+            "max": 3
+          },
+          "brightness": {
+            "get": 15,
+            "set": 12,
+            "min": 0,
+            "max": 5
+          },
+          "screen": {
+            "get": 12,
+            "set": 8,
+            "min": 0,
+            "max": 3
+          }
+        },
+        "mute_on": 0,
+        "volume_max_unknown": false,
+        "capability_min_length": 17,
+        "capabilities_hex": null,
+        "firmware_scope": "model_level",
+        "advanced_evidence": [
+          "custom_eq",
+          "style"
+        ],
+        "extensions": [
+          "custom_eq",
+          "style",
+          "standby"
+        ],
+        "external_eq_profile": 7,
+        "curve_modes": [
+          7,
+          8
+        ],
+        "style_family": "standard"
+      }
+    },
+    {
+      "key": "poseidon_d50_v34",
+      "model": "Poseidon D50",
+      "firmware": 34,
+      "protocol": 1,
+      "status": "external_capture",
+      "reported_features": [
+        "power",
+        "volume",
+        "mute",
+        "source",
+        "mode"
+      ],
+      "notes": "V34 captured. Max not known; absolute 5\u201315 capture range only. If INFO model is nickname, use guided setup instead of guessing.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "bc5efceee4b0a5cce09b1c7d7929ed43e373db76",
+        "path": "docs/PROTOCOL.md",
+        "license": "MIT"
+      },
+      "control": {
+        "transport": "common_v1",
+        "fields": {
+          "power": {
+            "get": 13,
+            "set": 9,
+            "min": 0,
+            "max": 1
+          },
+          "volume": {
+            "get": 7,
+            "set": 3,
+            "min": 5,
+            "max": 15
+          },
+          "mute": {
+            "get": 14,
+            "set": 10,
+            "min": 0,
+            "max": 1
+          },
+          "source": {
+            "get": 6,
+            "set": 2,
+            "min": 0,
+            "max": 4,
+            "labels": {
+              "0": "ARC",
+              "1": "Optical",
+              "2": "Bluetooth",
+              "3": "AUX",
+              "4": "USB"
+            },
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "mode": {
+            "get": 8,
+            "set": 4,
+            "min": 1,
+            "max": 8,
+            "labels": {
+              "1": "Movie",
+              "2": "Music",
+              "3": "Voice",
+              "4": "Sport",
+              "5": "Night",
+              "6": "Game",
+              "7": "Custom",
+              "8": "Style"
+            },
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        "mute_on": 0,
+        "volume_max_unknown": true,
+        "capability_min_length": 17,
+        "capabilities_hex": null,
+        "firmware_scope": "exact",
+        "curve_modes": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "key": "apollo_s40_pro_v36",
+      "model": "Apollo S40 Pro",
+      "firmware": 36,
+      "protocol": 1,
+      "status": "external_hardware",
+      "reported_features": [
+        "power",
+        "volume",
+        "mute",
+        "source",
+        "mode",
+        "brightness",
+        "screen",
+        "prompt",
+        "wait",
+        "custom_eq",
+        "style"
+      ],
+      "notes": "V36 hardware verified; common-v1 exact capability block. Standby uses legacy scalar code; Custom/Style profile 07/08 differs from A30.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "bc5efceee4b0a5cce09b1c7d7929ed43e373db76",
+        "path": "docs/PROTOCOL.md",
+        "license": "MIT",
+        "fixture": "apollo_s40_pro_v36_capture.txt"
+      },
+      "control": {
+        "transport": "common_v1",
+        "fields": {
+          "power": {
+            "get": 13,
+            "set": 9,
+            "min": 0,
+            "max": 1
+          },
+          "volume": {
+            "get": 7,
+            "set": 3,
+            "min": 0,
+            "max": 100
+          },
+          "mute": {
+            "get": 14,
+            "set": 10,
+            "min": 0,
+            "max": 1
+          },
+          "source": {
+            "get": 6,
+            "set": 2,
+            "min": 0,
+            "max": 4,
+            "labels": {
+              "0": "ARC",
+              "1": "Optical",
+              "2": "Bluetooth",
+              "3": "AUX",
+              "4": "USB"
+            },
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "mode": {
+            "get": 8,
+            "set": 4,
+            "min": 1,
+            "max": 8,
+            "labels": {
+              "1": "Movie",
+              "2": "Music",
+              "3": "Voice",
+              "4": "Sport",
+              "5": "Night",
+              "6": "Game",
+              "7": "Custom EQ",
+              "8": "Style"
+            },
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "prompt": {
+            "get": 10,
+            "set": 6,
+            "min": 0,
+            "max": 3
+          },
+          "brightness": {
+            "get": 15,
+            "set": 12,
+            "min": 0,
+            "max": 5
+          },
+          "screen": {
+            "get": 12,
+            "set": 8,
+            "min": 0,
+            "max": 3
+          },
+          "wait": {
+            "get": 11,
+            "set": 7,
+            "min": 0,
+            "max": 6
+          }
+        },
+        "mute_on": 0,
+        "volume_max_unknown": false,
+        "capability_min_length": 17,
+        "capabilities_hex": "0000000001000101010000000101000101",
+        "firmware_scope": "exact",
+        "curve_modes": [
+          7,
+          8
+        ],
+        "advanced_evidence": [
+          "custom_eq",
+          "style"
+        ],
+        "extensions": [
+          "custom_eq",
+          "style"
+        ],
+        "external_eq_profile": 7,
+        "style_family": "apollo"
+      }
+    },
+    {
+      "key": "poseidon_m20_pro_v17",
+      "model": "Poseidon M20 Pro",
+      "firmware": 17,
+      "protocol": 1,
+      "status": "external_hardware",
+      "reported_features": [
+        "power",
+        "volume",
+        "mute",
+        "source",
+        "mode",
+        "tone"
+      ],
+      "notes": "Verified 0\u201331 scale and exact V17. Separate from M20 V4.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "bc5efceee4b0a5cce09b1c7d7929ed43e373db76",
+        "path": "docs/PROTOCOL.md",
+        "license": "MIT",
+        "fixture": "poseidon_m20_pro_followup.json"
+      },
+      "control": {
+        "transport": "common_v1",
+        "fields": {
+          "power": {
+            "get": 13,
+            "set": 9,
+            "min": 0,
+            "max": 1
+          },
+          "volume": {
+            "get": 7,
+            "set": 3,
+            "min": 0,
+            "max": 31
+          },
+          "mute": {
+            "get": 14,
+            "set": 10,
+            "min": 0,
+            "max": 1
+          },
+          "source": {
+            "get": 6,
+            "set": 2,
+            "min": 1,
+            "max": 4,
+            "labels": {
+              "1": "Optical",
+              "2": "Bluetooth",
+              "3": "AUX",
+              "4": "USB"
+            },
+            "values": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "mode": {
+            "get": 8,
+            "set": 4,
+            "min": 1,
+            "max": 6,
+            "labels": {
+              "1": "Movie",
+              "2": "Music",
+              "3": "Voice",
+              "4": "Sport",
+              "5": "Night",
+              "6": "Game"
+            },
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        "mute_on": 0,
+        "volume_max_unknown": false,
+        "capability_min_length": 17,
+        "capabilities_hex": "000000000000010101000000010001000101010100000001000001001f00000000",
+        "firmware_scope": "exact",
+        "advanced_evidence": [
+          "tone"
+        ],
+        "extensions": [
+          "tone"
+        ]
+      }
+    },
+    {
+      "key": "skywave_f40_v125",
+      "model": "Skywave F40",
+      "firmware": 125,
+      "protocol": 1,
+      "status": "external_capture",
+      "reported_features": [
+        "power_off",
+        "volume",
+        "mute",
+        "source",
+        "mode",
+        "xupmix",
+        "tone",
+        "surround",
+        "height",
+        "playback"
+      ],
+      "notes": "V125 eARC SET 10/INFO 00; only power-off. Captured signed levels and playback separately.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "bc5efceee4b0a5cce09b1c7d7929ed43e373db76",
+        "path": "docs/PROTOCOL.md",
+        "license": "MIT",
+        "fixture": "skywave_f40_v125_capture.json"
+      },
+      "control": {
+        "transport": "common_v1",
+        "fields": {
+          "power": {
+            "get": 13,
+            "set": 9,
+            "min": 0,
+            "max": 0
+          },
+          "volume": {
+            "get": 7,
+            "set": 3,
+            "min": 0,
+            "max": 100
+          },
+          "mute": {
+            "get": 14,
+            "set": 10,
+            "min": 0,
+            "max": 1
+          },
+          "source": {
+            "get": 6,
+            "set": 2,
+            "min": 1,
+            "max": 16,
+            "labels": {
+              "16": "eARC",
+              "1": "Optical",
+              "2": "Bluetooth",
+              "4": "USB"
+            },
+            "values": [
+              1,
+              2,
+              4,
+              16
+            ],
+            "read_aliases": {
+              "0": 16
+            }
+          },
+          "mode": {
+            "get": 8,
+            "set": 4,
+            "min": 1,
+            "max": 6,
+            "labels": {
+              "1": "Movie",
+              "2": "Music",
+              "3": "Voice",
+              "4": "Sport",
+              "5": "Night",
+              "6": "Game"
+            },
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        "mute_on": 0,
+        "volume_max_unknown": false,
+        "capability_min_length": 17,
+        "capabilities_hex": "0001010101000100010100000100000100010101010101010100",
+        "firmware_scope": "exact",
+        "advanced_evidence": [
+          "tone",
+          "surround",
+          "height",
+          "xupmix",
+          "playback"
+        ],
+        "extensions": [
+          "tone",
+          "surround",
+          "height",
+          "xupmix",
+          "playback"
+        ]
+      }
+    },
+    {
+      "key": "skywave_x40_v18",
+      "model": "Skywave X40",
+      "firmware": 18,
+      "protocol": 1,
+      "status": "external_hardware",
+      "reported_features": [
+        "power",
+        "relative_volume",
+        "source",
+        "mode"
+      ],
+      "notes": "V18 exact GATT identity; published live readbacks. Volume trial range 0\u201320, increases at most 11, no absolute slider or mute.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "bc5efceee4b0a5cce09b1c7d7929ed43e373db76",
+        "path": "docs/PROTOCOL.md",
+        "license": "MIT",
+        "fixture": "skywave_x40_v18_live_readback.json"
+      },
+      "control": {
+        "transport": "common_v1",
+        "fields": {
+          "power": {
+            "get": 13,
+            "set": 9,
+            "min": 0,
+            "max": 1
+          },
+          "volume": {
+            "get": 7,
+            "set": 3,
+            "min": 0,
+            "max": 20,
+            "relative_only": true,
+            "increase_ceiling": 11
+          },
+          "source": {
+            "get": 6,
+            "set": 2,
+            "min": 1,
+            "max": 16,
+            "labels": {
+              "16": "eARC",
+              "5": "HDMI IN",
+              "1": "Optical",
+              "4": "USB",
+              "2": "Bluetooth"
+            },
+            "values": [
+              1,
+              2,
+              4,
+              5,
+              16
+            ]
+          },
+          "mode": {
+            "get": 8,
+            "set": 4,
+            "min": 1,
+            "max": 6,
+            "labels": {
+              "1": "Movie",
+              "2": "Music",
+              "3": "Voice",
+              "4": "Standard",
+              "5": "Night",
+              "6": "Game"
+            },
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        "mute_on": 0,
+        "volume_max_unknown": true,
+        "capability_min_length": 17,
+        "capabilities_hex": null,
+        "firmware_scope": "exact"
+      }
+    },
+    {
+      "key": "apollo_b60",
+      "model": "Apollo B60",
+      "firmware": null,
+      "protocol": null,
+      "status": "recognition_only",
+      "reported_features": [],
+      "notes": "Name only; guided discovery required.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "d1e250d8893aeec83795cc51b39cc95cd442197f",
+        "path": "custom_components/ultimea/profiles.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "key": "apollo_b70",
+      "model": "Apollo B70",
+      "firmware": null,
+      "protocol": null,
+      "status": "recognition_only",
+      "reported_features": [],
+      "notes": "Name only; guided discovery required.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "d1e250d8893aeec83795cc51b39cc95cd442197f",
+        "path": "custom_components/ultimea/profiles.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "key": "nova_s50",
+      "model": "Nova S50",
+      "firmware": null,
+      "protocol": null,
+      "status": "recognition_only",
+      "reported_features": [],
+      "notes": "Name only; guided discovery required.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "d1e250d8893aeec83795cc51b39cc95cd442197f",
+        "path": "custom_components/ultimea/profiles.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "key": "nova_s70",
+      "model": "Nova S70",
+      "firmware": null,
+      "protocol": null,
+      "status": "recognition_only",
+      "reported_features": [],
+      "notes": "Name only; guided discovery required.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "d1e250d8893aeec83795cc51b39cc95cd442197f",
+        "path": "custom_components/ultimea/profiles.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "key": "nova_s80",
+      "model": "Nova S80",
+      "firmware": null,
+      "protocol": null,
+      "status": "recognition_only",
+      "reported_features": [],
+      "notes": "Name only; guided discovery required.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "d1e250d8893aeec83795cc51b39cc95cd442197f",
+        "path": "custom_components/ultimea/profiles.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "key": "poseidon_m70d",
+      "model": "Poseidon M70d",
+      "firmware": null,
+      "protocol": null,
+      "status": "recognition_only",
+      "reported_features": [],
+      "notes": "Name only; guided discovery required.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "d1e250d8893aeec83795cc51b39cc95cd442197f",
+        "path": "custom_components/ultimea/profiles.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "key": "poseidon_m80",
+      "model": "Poseidon M80",
+      "firmware": null,
+      "protocol": null,
+      "status": "recognition_only",
+      "reported_features": [],
+      "notes": "Name only; guided discovery required.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "d1e250d8893aeec83795cc51b39cc95cd442197f",
+        "path": "custom_components/ultimea/profiles.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "key": "poseidon_m90v",
+      "model": "Poseidon M90V",
+      "firmware": null,
+      "protocol": null,
+      "status": "recognition_only",
+      "reported_features": [],
+      "notes": "Name only; guided discovery required.",
+      "source": {
+        "repository": "Chreece/HA-Ultimea",
+        "commit": "d1e250d8893aeec83795cc51b39cc95cd442197f",
+        "path": "custom_components/ultimea/profiles.py",
+        "license": "MIT"
+      }
+    }
+  ],
+  "transports": {
+    "common_v1": {
+      "service": "27758daa-bf3a-4ac6-bee5-6259ccb7c9b7",
+      "write": "27758d11-bf3a-4ac6-bee5-6259ccb7c9b7",
+      "notify": "27758d22-bf3a-4ac6-bee5-6259ccb7c9b7",
+      "protocol": 1
+    },
+    "alternate": {
+      "service": "27758daa-bf3a-4ac6-bee5-6259ccb7c9b7",
+      "write": "27758d55-bf3a-4ac6-bee5-6259ccb7c9b7",
+      "notify": "27758d66-bf3a-4ac6-bee5-6259ccb7c9b7",
+      "protocol": 10,
+      "enabled": false
+    }
+  },
+  "calibration": {
+    "hello": [
+      170,
+      173
+    ],
+    "identity_commands": {
+      "protocol": 1,
+      "model": 2,
+      "firmware": 5
+    },
+    "safe_common_reads": {
+      "power": 13,
+      "volume": 7,
+      "source": 6,
+      "mode": 8
+    }
+  },
+  "policy": "Exact model/protocol/transport, evidence-scoped controls, validated live capabilities and matched readback. External evidence is enabled as owner-authorized development support, not SHWM hardware acceptance. Unknowns use guided calibration.",
+  "extension_wire": {
+    "tone": {
+      "get": 27,
+      "set": 24,
+      "channels": 3,
+      "limit": 60
+    },
+    "surround": {
+      "get": 28,
+      "set": 25,
+      "channels": 1,
+      "limit": 60
+    },
+    "height": {
+      "get": 29,
+      "set": 26,
+      "channels": 1,
+      "limit": 30
+    },
+    "xupmix": {
+      "get": 24,
+      "set": 22
+    },
+    "standby": {
+      "get": 23,
+      "set": 21
+    },
+    "custom_eq": {
+      "get": 8,
+      "set": 4
+    },
+    "style": {
+      "get": 8,
+      "set": 4
+    },
+    "playback": {
+      "set": 23
+    }
+  },
+  "style_presets": {
+    "standard": {
+      "bass": [
+        55,
+        50,
+        25,
+        0,
+        0,
+        -35,
+        -50,
+        -50,
+        0,
+        0
+      ],
+      "rock": [
+        50,
+        35,
+        -30,
+        50,
+        -20,
+        15,
+        35,
+        40,
+        45,
+        45
+      ],
+      "pop": [
+        40,
+        35,
+        20,
+        0,
+        -20,
+        0,
+        25,
+        35,
+        35,
+        40
+      ],
+      "classical": [
+        0,
+        0,
+        0,
+        35,
+        35,
+        35,
+        0,
+        -20,
+        -25,
+        -25
+      ],
+      "flat": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "apollo": {
+      "bass": [
+        55,
+        50,
+        25,
+        0,
+        0,
+        -35,
+        -50,
+        -50,
+        0,
+        0
+      ],
+      "rock": [
+        50,
+        35,
+        -30,
+        50,
+        -20,
+        15,
+        35,
+        40,
+        45,
+        45
+      ],
+      "pop": [
+        40,
+        35,
+        20,
+        0,
+        -20,
+        0,
+        25,
+        35,
+        35,
+        40
+      ],
+      "classical": [
+        0,
+        0,
+        0,
+        35,
+        35,
+        35,
+        0,
+        -20,
+        -25,
+        -25
+      ],
+      "flat": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "right": [
+        30,
+        20,
+        -15,
+        45,
+        10,
+        25,
+        15,
+        15,
+        15,
+        15
+      ],
+      "top": [
+        50,
+        40,
+        0,
+        25,
+        -10,
+        -10,
+        -5,
+        0,
+        25,
+        25
+      ],
+      "left": [
+        50,
+        45,
+        25,
+        0,
+        -10,
+        -20,
+        -20,
+        0,
+        20,
+        25
+      ],
+      "bottom": [
+        20,
+        20,
+        10,
+        20,
+        10,
+        20,
+        10,
+        15,
+        10,
+        10
+      ]
+    }
+  }
+}

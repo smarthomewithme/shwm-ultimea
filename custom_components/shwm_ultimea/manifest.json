@@ -1,0 +1,14 @@
+{
+  "domain": "shwm_ultimea",
+  "name": "SHWM ULTIMEA",
+  "version": "0.3.0",
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth",
+    "bluetooth_adapters"
+  ],
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "documentation": "https://smarthomewithme.com/ultimea-aura-a30-home-assistant/",
+  "codeowners": []
+}

@@ -1,3 +1,21 @@
-# SHWM ULTIMEA
+# SHWM ULTIMEA — local soundbar control for Home Assistant
 
-A local, independent community soundbar-control integration for Home Assistant. Development preview; hardware acceptance of the new release is pending.
+Designed for ULTIMEA soundbars with Bluetooth app control. The integration automatically detects supported features. If your model is not yet fully supported, use our guided setup wizard.
+
+**Development preview 0.3.0: compiled and tested with mocked transports, not a fully hardware-accepted public firmware release. Use a spare ESP32.**
+
+This independent community project is not affiliated with ULTIMEA. The original owner-tested Aura A30 V49 profile is our starting point. The current model registry covers 24 names with 12 evidence-scoped control profiles; support varies with the model, firmware and function.
+
+## Choose a connection method
+
+* Dedicated classic ESP32 DevKit/WROOM-32: copy [esphome/example.yaml](esphome/example.yaml), complete local secrets from [the example](esphome/secrets.example.yaml), compile using ESPHome Device Builder. Add via the native ESPHome integration.
+* Existing active Bluetooth proxy or HA Bluetooth adapter: copy `custom_components/shwm_ultimea` into Home Assistant's configuration directory, restart HA and add SHWM ULTIMEA. Select Bluetooth. For dedicated nodes, choose ESP32 instead and select the native ESPHome device.
+
+Always use one controller per soundbar. The guided wizard reads and observes unknown models; it never guesses SET commands or sends diagnostic data automatically.
+
+[Installation guide](https://smarthomewithme.com/ultimea-aura-a30-home-assistant/) (publishing pending physical validation).
+The no-YAML browser installer is being prepared; do not flash a working production proxy or receiver.
+
+## Source and notices
+
+The code, registry and public regression fixtures here are a curated distribution of the SHWM project. Raw device reports, private installer credentials, managed tokens and historical development records are not included. Applicable MIT notices and source provenance are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Copyright in SHWM's original contributions remains with their authors; third-party covered material retains its applicable license.

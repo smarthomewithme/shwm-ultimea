@@ -1,0 +1,67 @@
+{
+  "title": "SHWM ULTIMEA",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect your soundbar",
+        "description": "Choose one connection method per soundbar. Disable any other controller before setup. Bluetooth uses Home Assistant's local adapter or active Bluetooth proxy; dedicated ESP32 uses native ESPHome.",
+        "data": {
+          "connection": "Connection method"
+        }
+      },
+      "ble": {
+        "title": "Choose your soundbar",
+        "description": "Turn on the soundbar and close its phone app. Select the matching device. The name is only a discovery hint; SHWM verifies the actual model before any control.",
+        "data": {
+          "device": "Soundbar"
+        }
+      },
+      "ble_retry": {
+        "title": "Find your soundbar",
+        "description": "Turn on the soundbar, close its app and make sure an active Bluetooth adapter or proxy is within range. Submit to refresh."
+      },
+      "esp_install": {
+        "title": "Install the dedicated ESP32",
+        "description": "Open the SHWM installation guide in Chrome or Edge. Use the browser installer when a hardware-tested release is available, or compile the development source. Flash a dedicated supported board, configure Wi-Fi and select the soundbar. Add the discovered ESPHome device in Home Assistant with its individual encryption key. Do not overwrite an existing proxy. For new models use the development installer's calibration option. The installation guide is at {installer}. Return here after ESPHome setup and submit to retry."
+      },
+      "esp32": {
+        "title": "Select the ESPHome controller",
+        "description": "Choose the native SHWM ULTIMEA ESPHome device. This path does not open a second Bluetooth connection.",
+        "data": {
+          "device": "ESPHome device"
+        }
+      },
+      "esp_identify": {
+        "title": "Read your soundbar through ESP32",
+        "description": "Turn on the soundbar, close the phone app and submit. The ESP32 will perform read-only identification and return the same profile information as the Bluetooth setup."
+      },
+      "calibrate": {
+        "title": "Set up a new model: {model}",
+        "description": "{instruction} Then choose Read. The wizard only observes; it does not send unverified commands. You can skip any optional function.",
+        "data": {
+          "action": "Next step"
+        }
+      },
+      "restore": {
+        "title": "Restore the original setting",
+        "description": "Use the remote to return {field} to its original value, then submit. The wizard independently reads it back."
+      },
+      "finish": {
+        "title": "New model observed",
+        "description": "{count} functions changed and restored successfully. Finish to add observed status. The report stays local and is available under Download diagnostics. It does not automatically unlock control."
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not read the soundbar. Check power, Bluetooth range and other controllers.",
+      "not_found": "No applicable device found yet.",
+      "wake_soundbar": "Turn on the soundbar using its remote.",
+      "change_not_observed": "The expected change was not observed. Check the original value or skip this step.",
+      "restore_not_observed": "The original value has not yet been confirmed. Restore it and try again."
+    },
+    "abort": {
+      "already_configured": "This connection is already configured.",
+      "already_in_progress": "A setup for this device is already in progress.",
+      "not_found": "Device no longer found."
+    }
+  }
+}

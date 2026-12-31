@@ -1,0 +1,465 @@
+# SHWM ULTIMEA 0.3.0 development preview. Use a spare ESP32.
+# Standalone ESPHome path: no site enrollment or managed firmware registry.
+# Copy your own values into local secrets.yaml, never into GitHub.
+esphome:
+  name: shwm-ultimea-dev
+  friendly_name: SHWM ULTIMEA Dev
+  name_add_mac_suffix: true
+  min_version: 2026.9.1
+  compile_process_limit: 2
+  project:
+    name: shwm.ultimea
+    version: "0.3.0"
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+    version: 5.5.5
+logger:
+  level: WARN
+api:
+  encryption:
+    key: !secret ultimea_dev_api_key
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+ota:
+  - platform: esphome
+    password: !secret ultimea_dev_ota_password
+external_components:
+  - source:
+      type: git
+      url: https://github.com/smarthomewithme/shwm-ultimea.git
+      ref: v0.3.0-dev
+    components: [shwm_ultimea]
+esp32_ble_tracker:
+  scan_parameters:
+    active: false
+    continuous: false
+ble_client:
+  - mac_address: !secret ultimea_dev_soundbar_mac
+    id: transport
+    auto_connect: false
+shwm_ultimea:
+  name: Soundbar
+  id: soundbar
+  ble_client_id: transport
+  address_type: random
+  idle_timeout: 5s
+
+number:
+  - platform: template
+    name: "Bass"
+    min_value: -6
+    max_value: 6
+    step: 1
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).audio_level(0, 0);
+    set_action:
+      - lambda: id(soundbar).audio_set(0, 0, x);
+  - platform: template
+    name: "Midrange"
+    min_value: -6
+    max_value: 6
+    step: 1
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).audio_level(0, 1);
+    set_action:
+      - lambda: id(soundbar).audio_set(0, 1, x);
+  - platform: template
+    name: "Treble"
+    min_value: -6
+    max_value: 6
+    step: 1
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).audio_level(0, 2);
+    set_action:
+      - lambda: id(soundbar).audio_set(0, 2, x);
+  - platform: template
+    name: "Surround level"
+    min_value: -6
+    max_value: 6
+    step: 1
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).audio_level(1, 0);
+    set_action:
+      - lambda: id(soundbar).audio_set(1, 0, x);
+  - platform: template
+    name: "Up-firing level"
+    min_value: -3
+    max_value: 3
+    step: 1
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).audio_level(2, 0);
+    set_action:
+      - lambda: id(soundbar).audio_set(2, 0, x);
+  - platform: template
+    name: "Prompt Volume"
+    id: prompt_volume
+    min_value: 0
+    max_value: 3
+    step: 1
+    update_interval: 1s
+    lambda: return id(soundbar).scalar(5);
+    set_action:
+      - lambda: id(soundbar).set_scalar(5, static_cast<unsigned>(x));
+  - platform: template
+    name: "Display Brightness"
+    id: display_brightness
+    min_value: 0
+    max_value: 5
+    step: 1
+    update_interval: 1s
+    lambda: return id(soundbar).scalar(6);
+    set_action:
+      - lambda: id(soundbar).set_scalar(6, static_cast<unsigned>(x));
+  - platform: template
+    name: "Screen Shutdown Code"
+    id: screen_shutdown_code
+    min_value: 0
+    max_value: 3
+    step: 1
+    update_interval: 1s
+    lambda: return id(soundbar).scalar(7);
+    set_action:
+      - lambda: id(soundbar).set_scalar(7, static_cast<unsigned>(x));
+  - platform: template
+    name: "Simple Bass"
+    id: simple_bass
+    min_value: -6
+    max_value: 6
+    step: 0.5
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).level(15);
+    set_action:
+      - lambda: id(soundbar).set_eq(15, x);
+  - platform: template
+    name: "Simple Midrange"
+    id: simple_midrange
+    min_value: -6
+    max_value: 6
+    step: 0.5
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).level(48);
+    set_action:
+      - lambda: id(soundbar).set_eq(48, x);
+  - platform: template
+    name: "Simple Treble"
+    id: simple_treble
+    min_value: -6
+    max_value: 6
+    step: 0.5
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).level(960);
+    set_action:
+      - lambda: id(soundbar).set_eq(960, x);
+  - platform: template
+    name: "EQ 31 Hz"
+    id: eq_31_hz
+    min_value: -6
+    max_value: 6
+    step: 0.5
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).level(1);
+    set_action:
+      - lambda: id(soundbar).set_eq(1, x);
+  - platform: template
+    name: "EQ 62 Hz"
+    id: eq_62_hz
+    min_value: -6
+    max_value: 6
+    step: 0.5
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).level(2);
+    set_action:
+      - lambda: id(soundbar).set_eq(2, x);
+  - platform: template
+    name: "EQ 125 Hz"
+    id: eq_125_hz
+    min_value: -6
+    max_value: 6
+    step: 0.5
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).level(4);
+    set_action:
+      - lambda: id(soundbar).set_eq(4, x);
+  - platform: template
+    name: "EQ 250 Hz"
+    id: eq_250_hz
+    min_value: -6
+    max_value: 6
+    step: 0.5
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).level(8);
+    set_action:
+      - lambda: id(soundbar).set_eq(8, x);
+  - platform: template
+    name: "EQ 500 Hz"
+    id: eq_500_hz
+    min_value: -6
+    max_value: 6
+    step: 0.5
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).level(16);
+    set_action:
+      - lambda: id(soundbar).set_eq(16, x);
+  - platform: template
+    name: "EQ 1000 Hz"
+    id: eq_1000_hz
+    min_value: -6
+    max_value: 6
+    step: 0.5
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).level(32);
+    set_action:
+      - lambda: id(soundbar).set_eq(32, x);
+  - platform: template
+    name: "EQ 2000 Hz"
+    id: eq_2000_hz
+    min_value: -6
+    max_value: 6
+    step: 0.5
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).level(64);
+    set_action:
+      - lambda: id(soundbar).set_eq(64, x);
+  - platform: template
+    name: "EQ 4000 Hz"
+    id: eq_4000_hz
+    min_value: -6
+    max_value: 6
+    step: 0.5
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).level(128);
+    set_action:
+      - lambda: id(soundbar).set_eq(128, x);
+  - platform: template
+    name: "EQ 8000 Hz"
+    id: eq_8000_hz
+    min_value: -6
+    max_value: 6
+    step: 0.5
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).level(256);
+    set_action:
+      - lambda: id(soundbar).set_eq(256, x);
+  - platform: template
+    name: "EQ 16000 Hz"
+    id: eq_16000_hz
+    min_value: -6
+    max_value: 6
+    step: 0.5
+    unit_of_measurement: dB
+    update_interval: 1s
+    lambda: return id(soundbar).level(512);
+    set_action:
+      - lambda: id(soundbar).set_eq(512, x);
+
+select:
+  - platform: template
+    name: "Style preset"
+    options: ["bass", "rock", "pop", "classical", "flat", "right", "top", "left", "bottom", "Other or unknown", "Unavailable"]
+    update_interval: 1s
+    lambda: return id(soundbar).style_label();
+    set_action:
+      - lambda: id(soundbar).style_select(x);
+  - platform: template
+    name: "Auto Standby minutes"
+    options: ["0", "15", "30", "60", "120", "240", "480", "720", "1440", "2880", "Unavailable"]
+    update_interval: 1s
+    lambda: |-
+      const auto v=id(soundbar).standby_minutes();
+      return std::isfinite(v) ? std::to_string(unsigned(v)) : std::string("Unavailable");
+    set_action:
+      - lambda: |-
+          if(x!="Unavailable")id(soundbar).standby_select(std::stoul(x));
+  - platform: template
+    name: "Input Source"
+    options: ["ARC", "eARC", "Optical", "Bluetooth", "AUX", "USB", "HDMI", "Other or unknown"]
+    update_interval: 1s
+    lambda: return id(soundbar).source_label();
+    set_action:
+      - lambda: id(soundbar).source_select(x);
+  - platform: template
+    name: "Sound Mode"
+    options: ["Movie", "Music", "Voice", "Sport", "Standard", "Night", "Game", "Custom EQ", "Custom", "Style", "Other or unknown"]
+    update_interval: 1s
+    lambda: |-
+      const auto mode = id(soundbar).mode_label();
+      if (mode == "Custom 07" || mode == "Custom 08") return std::string("Custom EQ");
+      if (mode == "Movie" || mode == "Music" || mode == "Voice" || mode == "Sport" ||
+          mode == "Standard" || mode == "Night" || mode == "Game" || mode == "Custom" || mode == "Style") return mode;
+      return std::string("Other or unknown");
+    set_action:
+      - lambda: id(soundbar).mode_select(x);
+  - platform: template
+    name: "Wait Time"
+    options: ["Never", "15 min", "30 min", "60 min", "24 h", "48 h", "4 h", "Other or unknown"]
+    update_interval: 1s
+    lambda: |-
+      const float value = id(soundbar).scalar(8);
+      if (value == 0) return std::string("Never");
+      if (value == 1) return std::string("15 min");
+      if (value == 2) return std::string("30 min");
+      if (value == 3) return std::string("60 min");
+      if (value == 4) return std::string("24 h");
+      if (value == 5) return std::string("48 h");
+      if (value == 6) return std::string("4 h");
+      return std::string("Other or unknown");
+    set_action:
+      - lambda: |-
+          if (x == "Never") id(soundbar).set_scalar(8, 0);
+          if (x == "15 min") id(soundbar).set_scalar(8, 1);
+          if (x == "30 min") id(soundbar).set_scalar(8, 2);
+          if (x == "60 min") id(soundbar).set_scalar(8, 3);
+          if (x == "24 h") id(soundbar).set_scalar(8, 4);
+          if (x == "48 h") id(soundbar).set_scalar(8, 5);
+          if (x == "4 h") id(soundbar).set_scalar(8, 6);
+
+switch:
+  - platform: template
+    name: "X-Upmix"
+    lambda: |-
+      const auto v=id(soundbar).audio_level(3,0);
+      if(!std::isfinite(v))return {};
+      return v==1;
+    turn_on_action:
+      - lambda: id(soundbar).audio_set(3,0,1);
+    turn_off_action:
+      - lambda: id(soundbar).audio_set(3,0,0);
+
+button:
+  - platform: template
+    name: "Read Calibration"
+    entity_category: config
+    on_press:
+      - lambda: id(soundbar).calibrate();
+  - platform: template
+    name: "Refresh Soundbar"
+    on_press:
+      - lambda: id(soundbar).refresh();
+  - platform: template
+    name: "Flat EQ"
+    on_press:
+      - lambda: id(soundbar).flat();
+  - platform: template
+    name: "Save Preset 1"
+    on_press:
+      - lambda: id(soundbar).save_slot(0);
+  - platform: template
+    name: "Recall Preset 1"
+    on_press:
+      - lambda: id(soundbar).recall_slot(0);
+  - platform: template
+    name: "Save Preset 2"
+    on_press:
+      - lambda: id(soundbar).save_slot(1);
+  - platform: template
+    name: "Recall Preset 2"
+    on_press:
+      - lambda: id(soundbar).recall_slot(1);
+  - platform: template
+    name: "Save Preset 3"
+    on_press:
+      - lambda: id(soundbar).save_slot(2);
+  - platform: template
+    name: "Recall Preset 3"
+    on_press:
+      - lambda: id(soundbar).recall_slot(2);
+
+binary_sensor:
+  - platform: template
+    name: "BLE Session Ready"
+    entity_category: diagnostic
+    lambda: return id(soundbar).connected();
+  - platform: template
+    name: "Preset 1 Stored"
+    entity_category: diagnostic
+    lambda: return id(soundbar).stored(0);
+  - platform: template
+    name: "Preset 2 Stored"
+    entity_category: diagnostic
+    lambda: return id(soundbar).stored(1);
+  - platform: template
+    name: "Preset 3 Stored"
+    entity_category: diagnostic
+    lambda: return id(soundbar).stored(2);
+
+sensor:
+  - platform: template
+    name: "BLE ATT MTU"
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: 1s
+    lambda: return id(soundbar).mtu();
+  - platform: template
+    name: "Verified Writes"
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: 1s
+    lambda: return id(soundbar).applied();
+text_sensor:
+  - platform: template
+    name: "Calibration Extra"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return id(soundbar).calibration_part(3);
+  - platform: template
+    name: "Calibration Identity"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return id(soundbar).calibration_part(0);
+  - platform: template
+    name: "Calibration Abilities"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return id(soundbar).calibration_part(1);
+  - platform: template
+    name: "Calibration Values"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return id(soundbar).calibration_part(2);
+  - platform: template
+    name: "BLE Status"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return id(soundbar).diagnostic();
+  - platform: template
+    name: "Active EQ or Mode"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return id(soundbar).mode_label();
+
+  - platform: template
+    name: "Verified Settings"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return id(soundbar).verified_label();
+  - platform: template
+    name: "Settings freshness"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return std::string(id(soundbar).snapshot_status());
+  - platform: template
+    name: "Preset result"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return std::string(id(soundbar).preset_status());
+

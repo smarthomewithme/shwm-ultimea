@@ -1,0 +1,3 @@
+# Add the secrets in secrets.example.yaml to your local ESPHome secrets.yaml.
+packages:
+  shwm_ultimea: github://smarthomewithme/shwm-ultimea/esphome/ultimea.yaml@v0.3.0-dev
