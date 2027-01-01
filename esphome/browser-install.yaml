@@ -1,6 +1,6 @@
 # SHWM ULTIMEA local USB installer, classic ESP32 DevKit/WROOM-32 development candidate.
 substitutions:
-  control_version: "0.3.2"
+  control_version: "0.3.3"
 
 esphome:
   name: shwm-ultimea-local

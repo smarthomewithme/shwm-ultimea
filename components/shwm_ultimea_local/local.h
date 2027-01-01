@@ -6,6 +6,8 @@
 #include "esphome/core/preferences.h"
 #include <array>
 #include "wifi_scan_list.h"
+#include "wifi_scan_status.h"
+#include <esp_event.h>
 namespace esphome::shwm_ultimea_local {
 class Provisioner final : public Component, public uart::UARTDevice, public wifi::WiFiScanResultsListener {
  public:
@@ -32,7 +34,8 @@ class Provisioner final : public Component, public uart::UARTDevice, public wifi
   void reply(const std::string&,const std::string&);
   void apply_network();
   void start_wifi_scan();
-  void finish_wifi_scan(bool success);
+  void finish_wifi_scan(const char *error=nullptr);
+  static void wifi_scan_event(void *arg,esp_event_base_t base,int32_t id,void *data);
   bool save(const Config&);
   Config config_{};
   ESPPreferenceObject prefs_;
@@ -41,6 +44,8 @@ class Provisioner final : public Component, public uart::UARTDevice, public wifi
   std::vector<Peer> peers_;
   std::string version_,input_,scan_,verify_,wifi_scan_;
   WiFiScanList wifi_networks_;
+  WiFiScanStatus wifi_scan_status_;
+  esp_event_handler_instance_t wifi_scan_event_instance_=nullptr;
   uint32_t wifi_scan_at_=0;
   bool wifi_scan_started_=false,wifi_scan_ready_=false,wifi_scan_restore_=false;
   uint32_t opened_=0,scan_at_=0,verify_at_=0,verify_check_=0;

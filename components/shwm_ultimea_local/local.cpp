@@ -5,6 +5,7 @@
 #include <cstring>
 #include <string_view>
 #include <esp_random.h>
+#include <esp_wifi.h>
 namespace esphome::shwm_ultimea_local {
 namespace {
 constexpr char digits[]="0123456789abcdef";
@@ -44,6 +45,9 @@ bool equal_key(const std::array<uint8_t,32>& a,const std::array<uint8_t,32>& b){
 }
 void Provisioner::setup(){
   wifi::global_wifi_component->add_scan_results_listener(this);
+  // The ESPHome network component already owns the event loop and Wi-Fi driver.
+  // This additional observer reads only completion metadata, never AP records.
+  if(esp_event_handler_instance_register(WIFI_EVENT,WIFI_EVENT_SCAN_DONE,&Provisioner::wifi_scan_event,this,&wifi_scan_event_instance_)!=ESP_OK)wifi_scan_event_instance_=nullptr;
   prefs_=global_preferences->make_preference<Config>(0x53484c31U);
   if(prefs_.load(&config_)&&config_.schema==1&&config_.ssid[32]=='\0'&&config_.password[64]=='\0'&&
      config_.ssid[0]&&nonzero(config_.noise)){
@@ -58,14 +62,22 @@ void Provisioner::apply_network(){
   wifi->set_sta(network);wifi->enable();
 }
 // ESPHome owns the Wi-Fi driver and event consumption. Do not fetch scan records independently.
-// A temporary randomized passive-scan-only STA prevents connecting to an unrelated network.
+// Listener registration alone does NOT request full scans on ESPHome 2026.9.1.
+// A temporary randomized STA prevents connecting to an unrelated network.
 void Provisioner::start_wifi_scan(){
   auto *wifi=wifi::global_wifi_component;uint32_t random[6];esp_fill_random(random,sizeof(random));
   wifi::WiFiAP scan_only;scan_only.set_ssid("SHWM-SCAN-"+hex(random,8));scan_only.set_password(hex(random+2,16));
-  wifi->set_passive_scan(true);wifi->set_sta(scan_only);wifi_scan_started_=true;
+  wifi->set_keep_scan_results(true);wifi->set_passive_scan(false);wifi->set_sta(scan_only);wifi_scan_started_=true;
+  wifi_scan_status_.arm(millis());
   // enable() initializes an initially-disabled radio. Reassert the temporary STA because
   // ESPHome's start() may load its own saved STA settings; fast_connect is disabled in this firmware.
   wifi->enable();wifi->set_sta(scan_only);
+  wifi_mode_t mode;
+  if(esp_wifi_get_mode(&mode)!=ESP_OK||mode!=WIFI_MODE_STA)finish_wifi_scan("ERR WIFI_SCAN_START");
+}
+void Provisioner::wifi_scan_event(void *arg,esp_event_base_t,int32_t,void *data){
+  if(data){const auto &event=*static_cast<const wifi_event_sta_scan_done_t*>(data);
+    static_cast<Provisioner*>(arg)->wifi_scan_status_.complete(event.status,event.number);}
 }
 void Provisioner::on_wifi_scan_results(const wifi::wifi_scan_vector_t<wifi::WiFiScanResult> &results){
   if(wifi_scan_.empty()||!wifi_scan_started_||wifi_scan_ready_)return;
@@ -76,13 +88,14 @@ void Provisioner::on_wifi_scan_results(const wifi::wifi_scan_vector_t<wifi::WiFi
   }
   wifi_scan_ready_=true;
 }
-void Provisioner::finish_wifi_scan(bool success){
-  auto *wifi=wifi::global_wifi_component;wifi->disable();wifi->set_passive_scan(false);
+void Provisioner::finish_wifi_scan(const char *error){
+  wifi_scan_status_.disarm();
+  auto *wifi=wifi::global_wifi_component;wifi->disable();wifi->set_keep_scan_results(false);wifi->set_passive_scan(false);
   wifi::WiFiAP original;
   if(configured_){original.set_ssid(config_.ssid);original.set_password(config_.password);}
   else original.set_ssid("SHWM-UNPROVISIONED-DO-NOT-USE");
   wifi->set_sta(original);if(wifi_scan_restore_){wifi->enable();wifi->set_sta(original);}
-  control_->set_maintenance(false);reply(wifi_scan_,success?wifi_networks_.response():"ERR WIFI_SCAN_TIMEOUT");
+  control_->set_maintenance(false);reply(wifi_scan_,error?std::string(error):wifi_networks_.response());
   wifi_scan_.clear();wifi_networks_.clear();wifi_scan_started_=wifi_scan_ready_=wifi_scan_restore_=false;
 }
 bool Provisioner::save(const Config& next){
@@ -142,6 +155,7 @@ void Provisioner::command(const std::string& line){
     configured_=true;apply_network();reply(id,"OK SAVED");return;
   }
   if(op=="WIFI_SCAN"&&f.size()==3){
+    if(!wifi_scan_event_instance_){reply(id,"ERR WIFI_SCAN_START");return;}
     if(!control_->set_maintenance(true)){reply(id,"ERR BUSY");return;}
     auto *wifi=wifi::global_wifi_component;wifi_scan_restore_=configured_&&!wifi->is_disabled();wifi->disable();
     // Let queued events from a previous connection drain before accepting scan results.
@@ -172,9 +186,16 @@ void Provisioner::loop(){
   }
   if(!wifi_scan_.empty()){
     const auto elapsed=millis()-wifi_scan_at_;
-    if(wifi_scan_ready_)finish_wifi_scan(true);
-    else if(elapsed>=14000U)finish_wifi_scan(false);
-    else if(!wifi_scan_started_&&elapsed>=150U)start_wifi_scan();
+    if(!wifi_scan_started_&&elapsed>=150U)start_wifi_scan();
+    else if(wifi_scan_started_){
+      switch(wifi_scan_status_.poll(millis(),wifi_scan_ready_)){
+        case WiFiScanStatus::Result::READY: case WiFiScanStatus::Result::EMPTY: finish_wifi_scan();break;
+        case WiFiScanStatus::Result::DRIVER_ERROR: finish_wifi_scan("ERR WIFI_SCAN_DRIVER");break;
+        case WiFiScanStatus::Result::RESULTS_ERROR: finish_wifi_scan("ERR WIFI_SCAN_RESULTS");break;
+        case WiFiScanStatus::Result::TIMEOUT: finish_wifi_scan("ERR WIFI_SCAN_TIMEOUT");break;
+        default: break;
+      }
+    }
   }
   if(!scan_.empty()&&millis()-scan_at_>=6500U){
     tracker_->stop_scan();control_->set_maintenance(false);
