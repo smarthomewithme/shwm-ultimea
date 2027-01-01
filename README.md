@@ -4,7 +4,7 @@
 
 Designed for ULTIMEA soundbars with Bluetooth app control. The integration automatically detects supported features. If your model is not yet fully supported, use our guided setup wizard.
 
-**Home Assistant integration 0.3.0 (HA 2026.12 or newer), browser firmware 0.3.1:** compiled firmware and mocked transport tests are available. Physical validation of the new browser installation path is pending. Use a spare ESP32.
+**Home Assistant integration 0.3.0 (HA 2026.12 or newer), browser firmware 0.3.2:** compiled firmware, local Wi-Fi network scanning, and mocked transport tests are available. You can show the Wi-Fi password entered and saved in the current USB setup session without reading stored credentials from the ESP32. Physical validation of this browser installation update is pending. Use a spare ESP32.
 
 This independent community project is not affiliated with ULTIMEA. The original owner-tested Aura A30 V49 profile is our starting point. The current model registry covers 24 names with 12 evidence-scoped control profiles; support varies with the model, firmware and function.
 

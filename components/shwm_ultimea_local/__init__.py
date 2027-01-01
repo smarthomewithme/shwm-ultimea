@@ -1,7 +1,7 @@
 """Local USB setup, independent of hosted enrollment or managed updates."""
 import esphome.codegen as cg
 import esphome.config_validation as cv
-from esphome.components import esp32_ble_tracker, uart
+from esphome.components import esp32_ble_tracker, uart, wifi
 from esphome.components.shwm_ultimea import Ultimea
 
 DEPENDENCIES = ["api", "wifi", "esp32_ble_tracker", "uart", "shwm_ultimea"]
@@ -15,6 +15,7 @@ CONFIG_SCHEMA = cv.Schema({
 }).extend(uart.UART_DEVICE_SCHEMA).extend(cv.COMPONENT_SCHEMA)
 
 async def to_code(config):
+    wifi.request_wifi_scan_results_listener()
     var = cg.new_Pvariable(config["id"])
     await cg.register_component(var, config)
     await uart.register_uart_device(var, config)

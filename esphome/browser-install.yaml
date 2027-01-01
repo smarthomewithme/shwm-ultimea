@@ -1,6 +1,6 @@
 # SHWM ULTIMEA local USB installer, classic ESP32 DevKit/WROOM-32 development candidate.
 substitutions:
-  control_version: "0.3.1"
+  control_version: "0.3.2"
 
 esphome:
   name: shwm-ultimea-local
@@ -34,6 +34,7 @@ wifi:
   # local setup replaces this configuration, including on every reboot.
   ssid: "SHWM-UNPROVISIONED-DO-NOT-USE"
   enable_on_boot: false
+  fast_connect: false
   reboot_timeout: 0s
 
 uart:

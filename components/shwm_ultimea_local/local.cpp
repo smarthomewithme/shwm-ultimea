@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cstring>
 #include <string_view>
+#include <esp_random.h>
 namespace esphome::shwm_ultimea_local {
 namespace {
 constexpr char digits[]="0123456789abcdef";
@@ -42,6 +43,7 @@ bool equal_key(const std::array<uint8_t,32>& a,const std::array<uint8_t,32>& b){
 }
 }
 void Provisioner::setup(){
+  wifi::global_wifi_component->add_scan_results_listener(this);
   prefs_=global_preferences->make_preference<Config>(0x53484c31U);
   if(prefs_.load(&config_)&&config_.schema==1&&config_.ssid[32]=='\0'&&config_.password[64]=='\0'&&
      config_.ssid[0]&&nonzero(config_.noise)){
@@ -54,6 +56,34 @@ void Provisioner::apply_network(){
   api::global_api_server->set_noise_psk(config_.noise.data());
   wifi::WiFiAP network;network.set_ssid(config_.ssid);network.set_password(config_.password);
   wifi->set_sta(network);wifi->enable();
+}
+// ESPHome owns the Wi-Fi driver and event consumption. Do not fetch scan records independently.
+// A temporary randomized passive-scan-only STA prevents connecting to an unrelated network.
+void Provisioner::start_wifi_scan(){
+  auto *wifi=wifi::global_wifi_component;uint32_t random[6];esp_fill_random(random,sizeof(random));
+  wifi::WiFiAP scan_only;scan_only.set_ssid("SHWM-SCAN-"+hex(random,8));scan_only.set_password(hex(random+2,16));
+  wifi->set_passive_scan(true);wifi->set_sta(scan_only);wifi_scan_started_=true;
+  // enable() initializes an initially-disabled radio. Reassert the temporary STA because
+  // ESPHome's start() may load its own saved STA settings; fast_connect is disabled in this firmware.
+  wifi->enable();wifi->set_sta(scan_only);
+}
+void Provisioner::on_wifi_scan_results(const wifi::wifi_scan_vector_t<wifi::WiFiScanResult> &results){
+  if(wifi_scan_.empty()||!wifi_scan_started_||wifi_scan_ready_)return;
+  wifi_networks_.clear();for(const auto &network:results){
+    const auto ssid=network.get_ssid();
+    if(network.get_channel()<1||network.get_channel()>14||network.get_is_hidden())continue;
+    wifi_networks_.add(std::string_view(ssid.c_str(),ssid.size()),network.get_rssi(),network.get_with_auth());
+  }
+  wifi_scan_ready_=true;
+}
+void Provisioner::finish_wifi_scan(bool success){
+  auto *wifi=wifi::global_wifi_component;wifi->disable();wifi->set_passive_scan(false);
+  wifi::WiFiAP original;
+  if(configured_){original.set_ssid(config_.ssid);original.set_password(config_.password);}
+  else original.set_ssid("SHWM-UNPROVISIONED-DO-NOT-USE");
+  wifi->set_sta(original);if(wifi_scan_restore_){wifi->enable();wifi->set_sta(original);}
+  control_->set_maintenance(false);reply(wifi_scan_,success?wifi_networks_.response():"ERR WIFI_SCAN_TIMEOUT");
+  wifi_scan_.clear();wifi_networks_.clear();wifi_scan_started_=wifi_scan_ready_=wifi_scan_restore_=false;
 }
 bool Provisioner::save(const Config& next){
   if(!prefs_.save(&next)||!global_preferences->sync())return false;
@@ -95,7 +125,7 @@ void Provisioner::command(const std::string& line){
     if(wifi::global_wifi_component->is_connected())wifi::global_wifi_component->wifi_sta_ip_addresses()[0].str_to(ip);
     reply(id,std::string("OK ")+(configured_?"1 ":"0 ")+(config_.address?"1 ":"0 ")+App.get_name().c_str()+" "+ip);return;
   }
-  if(!scan_.empty()||!verify_.empty()||restore_){reply(id,"ERR BUSY");return;}
+  if(!scan_.empty()||!verify_.empty()||!wifi_scan_.empty()||restore_){reply(id,"ERR BUSY");return;}
   if(op=="BEGIN"&&((!configured_&&f.size()==3)||(configured_&&f.size()==4))){
     if(configured_){std::array<uint8_t,32> key{};if(!decode(f[3],key.data(),key.size())||!equal_key(key,config_.noise)){reply(id,"ERR LOCKED");return;}}
     unlocked_=true;opened_=millis();reply(id,"OK READY");return;
@@ -110,6 +140,12 @@ void Provisioner::command(const std::string& line){
     if(configured_&&!equal_key(next.noise,config_.noise)){reply(id,"ERR LOCKED");return;}
     if(!save(next)){reply(id,"ERR STORAGE");return;}
     configured_=true;apply_network();reply(id,"OK SAVED");return;
+  }
+  if(op=="WIFI_SCAN"&&f.size()==3){
+    if(!control_->set_maintenance(true)){reply(id,"ERR BUSY");return;}
+    auto *wifi=wifi::global_wifi_component;wifi_scan_restore_=configured_&&!wifi->is_disabled();wifi->disable();
+    // Let queued events from a previous connection drain before accepting scan results.
+    wifi_scan_=id;wifi_scan_at_=millis();wifi_scan_started_=wifi_scan_ready_=false;wifi_networks_.clear();return;
   }
   if(op=="SCAN"&&f.size()==3&&configured_&&control_->set_maintenance(true)){
     peers_.clear();scan_=id;scan_at_=millis();tracker_->start_scan();return;
@@ -133,6 +169,12 @@ void Provisioner::loop(){
       std::fill(input_.begin(),input_.end(),'\0');input_.clear();overflow_=false;
     }else if(c>=32&&c<=126&&input_.size()<512&&!overflow_)input_+=char(c);
     else overflow_=true;
+  }
+  if(!wifi_scan_.empty()){
+    const auto elapsed=millis()-wifi_scan_at_;
+    if(wifi_scan_ready_)finish_wifi_scan(true);
+    else if(elapsed>=14000U)finish_wifi_scan(false);
+    else if(!wifi_scan_started_&&elapsed>=150U)start_wifi_scan();
   }
   if(!scan_.empty()&&millis()-scan_at_>=6500U){
     tracker_->stop_scan();control_->set_maintenance(false);

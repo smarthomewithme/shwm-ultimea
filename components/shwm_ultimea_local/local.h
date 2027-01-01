@@ -5,8 +5,9 @@
 #include "esphome/components/wifi/wifi_component.h"
 #include "esphome/core/preferences.h"
 #include <array>
+#include "wifi_scan_list.h"
 namespace esphome::shwm_ultimea_local {
-class Provisioner final : public Component, public uart::UARTDevice {
+class Provisioner final : public Component, public uart::UARTDevice, public wifi::WiFiScanResultsListener {
  public:
   void set_control(shwm_ultimea::Ultimea *control){control_=control;control_->require_target();}
   void set_tracker(esp32_ble_tracker::ESP32BLETracker *tracker){tracker_=tracker;}
@@ -15,6 +16,7 @@ class Provisioner final : public Component, public uart::UARTDevice {
   void setup() override;
   void loop() override;
   void advertise(const esp32_ble_tracker::ESPBTDevice &device);
+  void on_wifi_scan_results(const wifi::wifi_scan_vector_t<wifi::WiFiScanResult> &results) override;
   bool configured()const{return configured_;}
   bool selected()const{return config_.address!=0;}
  private:
@@ -29,13 +31,18 @@ class Provisioner final : public Component, public uart::UARTDevice {
   void command(const std::string&);
   void reply(const std::string&,const std::string&);
   void apply_network();
+  void start_wifi_scan();
+  void finish_wifi_scan(bool success);
   bool save(const Config&);
   Config config_{};
   ESPPreferenceObject prefs_;
   shwm_ultimea::Ultimea *control_{};
   esp32_ble_tracker::ESP32BLETracker *tracker_{};
   std::vector<Peer> peers_;
-  std::string version_,input_,scan_,verify_;
+  std::string version_,input_,scan_,verify_,wifi_scan_;
+  WiFiScanList wifi_networks_;
+  uint32_t wifi_scan_at_=0;
+  bool wifi_scan_started_=false,wifi_scan_ready_=false,wifi_scan_restore_=false;
   uint32_t opened_=0,scan_at_=0,verify_at_=0,verify_check_=0;
   unsigned index_=0;
   bool configured_=false,unlocked_=false,overflow_=false,restore_=false;
