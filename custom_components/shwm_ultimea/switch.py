@@ -1,17 +1,29 @@
 from homeassistant.components.switch import SwitchEntity
-from homeassistant.exceptions import HomeAssistantError
-from .protocol import A30,Session
+from homeassistant.helpers import entity_registry as er
+from .const import DOMAIN
 from .entity import UltimeaEntity
 from .integration import controller
 
+def remove_duplicate_switches(hass,entry):
+    """Retire only our two redundant 0.3.1 registry entries on BLE setup.
+
+    HA preserves deleted registry metadata for possible reinstatement. Never
+    identify a control by display name or entity_id, which the owner may edit.
+    """
+    if entry.domain!=DOMAIN or not isinstance(entry.unique_id,str) or not entry.unique_id:return
+    registry=er.async_get(hass)
+    for suffix in ("power_switch","mute_switch"):
+        unique_id=f"{entry.unique_id}:{suffix}"
+        entity_id=registry.async_get_entity_id("switch",DOMAIN,unique_id)
+        if entity_id is None:continue
+        entity=registry.async_get(entity_id)
+        if entity is not None and entity.config_entry_id==entry.entry_id and entity.domain=="switch" and entity.platform==DOMAIN and entity.unique_id==unique_id:
+            registry.async_remove(entity_id)
+
 async def async_setup_entry(hass,entry,async_add_entities):
     obj=controller(hass,entry);c=obj.identity.control or {}
-    entities=[Xupmix(obj)] if "xupmix" in c.get("extensions",[]) else []
-    if obj.identity.record==A30 and c:
-        for field,label,on_value in (("power","Power",1),("mute","Mute",c["mute_on"])):
-            spec=c["fields"].get(field,{})
-            if Session.allowed(spec,0) and Session.allowed(spec,1):entities.append(BinarySetting(obj,field,label,on_value))
-    async_add_entities(entities)
+    remove_duplicate_switches(hass,entry)
+    async_add_entities([Xupmix(obj)] if "xupmix" in c.get("extensions",[]) else [])
 
 class Xupmix(UltimeaEntity,SwitchEntity):
     _attr_name="X-Upmix"
@@ -22,20 +34,3 @@ class Xupmix(UltimeaEntity,SwitchEntity):
     def available(self):return super().available and self.is_on is not None
     async def async_turn_on(self,**kwargs):await self.coordinator.run("set_extension","xupmix",0,1)
     async def async_turn_off(self,**kwargs):await self.coordinator.run("set_extension","xupmix",0,0)
-
-class BinarySetting(UltimeaEntity,SwitchEntity):
-    def __init__(self,obj,field,label,on_value):
-        super().__init__(obj,field+"_switch");self.field=field;self._attr_name=label;self.on_value=on_value
-    @property
-    def is_on(self):
-        raw=(self.coordinator.data or {}).get(self.field)
-        return raw==bytes([self.on_value]) if raw in (b"\0",b"\1") else None
-    @property
-    def available(self):
-        return super().available and self.control is not None and self.is_on is not None and (self.field=="power" or (self.coordinator.data or {}).get("power")==b"\1")
-    async def async_turn_on(self,**kwargs):
-        if not self.available:raise HomeAssistantError("Control unavailable")
-        await self.coordinator.run("write_scalar",self.field,self.on_value)
-    async def async_turn_off(self,**kwargs):
-        if not self.available:raise HomeAssistantError("Control unavailable")
-        await self.coordinator.run("write_scalar",self.field,1-self.on_value)

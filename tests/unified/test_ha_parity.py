@@ -4,6 +4,8 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.components.media_player import MediaPlayerEntityFeature
+from custom_components.shwm_ultimea.media_player import Soundbar
 from custom_components.shwm_ultimea import select,number,button,switch
 from custom_components.shwm_ultimea.integration import Controller
 from custom_components.shwm_ultimea.protocol import A30,REGISTRY,Identity,Session,ProtocolError,WriteUncertain,encode_eq,decode_eq
@@ -48,10 +50,19 @@ class ParityTests(unittest.IsolatedAsyncioTestCase):
         for identity in (Identity('Aura A30',50,1,bytes.fromhex(A30['control']['capabilities_hex'])),Identity('Aura A30',49,1,b'\xff'*18)):
             h,e,o=self.fixture(identity);self.assertEqual(await self.entities(select,h,e),[]);self.assertEqual(await self.entities(number,h,e),[]);self.assertEqual(len(await self.entities(button,h,e)),1)
         d70=next(r for r in REGISTRY['models'] if r['key']=='poseidon_d70_v50');h,e,o=self.fixture(identity_for(d70));sels=await self.entities(select,h,e);self.assertEqual(len(sels),1);self.assertIn('ARC',sels[0].options)
-    async def test_a30_power_mute_exact(self):
-        h,e,o=self.fixture();power,mute=await self.entities(switch,h,e);self.assertTrue(power.is_on and mute.is_on)
-        await mute.async_turn_off();await power.async_turn_off();self.assertEqual([x.args for x in o.run.await_args_list],[("write_scalar","mute",1),("write_scalar","power",0)])
-        o.data["power"]=b"\0";self.assertTrue(power.available);self.assertFalse(mute.available)
+    async def test_a30_power_mute_only_media_player(self):
+        h,e,o=self.fixture()
+        with patch.object(switch,"remove_duplicate_switches") as cleanup:
+            self.assertEqual(await self.entities(switch,h,e),[])
+            cleanup.assert_called_once_with(h,e)
+        player=Soundbar(o);features=player.supported_features
+        self.assertTrue(features&MediaPlayerEntityFeature.TURN_ON and features&MediaPlayerEntityFeature.TURN_OFF and features&MediaPlayerEntityFeature.VOLUME_MUTE)
+        await player.async_mute_volume(False);await player.async_turn_off()
+        self.assertEqual([x.args for x in o.run.await_args_list],[("write_scalar","mute",1),("write_scalar","power",0)])
+        d80=next(r for r in REGISTRY["models"] if r["key"]=="poseidon_d80_boom");h,e,o=self.fixture(identity_for(d80))
+        with patch.object(switch,"remove_duplicate_switches"):
+            entities=await self.entities(switch,h,e)
+        self.assertEqual(len(entities),1);self.assertIsInstance(entities[0],switch.Xupmix)
     async def test_store_preserves_existing_slot_on_failed_write(self):
         obj=SimpleNamespace(preset_storage_ready=True,preset_lock=asyncio.Lock(),presets={'1':'03'},run=AsyncMock(return_value=b'\2'),preset_store=SimpleNamespace(async_save=AsyncMock(side_effect=OSError('synthetic disk failure')),async_load=AsyncMock(return_value={'1':'03'})),async_update_listeners=lambda:None)
         with self.assertRaises(OSError):await Controller.save_preset(obj,1)
