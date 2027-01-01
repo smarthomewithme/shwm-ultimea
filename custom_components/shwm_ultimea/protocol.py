@@ -397,6 +397,58 @@ class Session:
         target = encode_eq(profile, gains)
         return raw if target == raw else await self._set_and_verify("mode",target)
 
+    async def edit_eq_group(self, mask: int, gain: int) -> bytes:
+        """Use exactly the three proven simple-EQ groups or the Flat EQ mask."""
+        if type(mask) is not int or mask not in (0x00F,0x030,0x3C0,0x3FF) or type(gain) is not int or gain % 5 or not -60<=gain<=60 or (mask==0x3FF and gain!=0):
+            raise ProtocolError("Invalid simple EQ value")
+        if not self._identity().control or not self._identity().control.get("eq") or await self.read("power")!=b"\x01":
+            raise ProtocolError("EQ unavailable")
+        raw=await self.read("mode");profile,gains=decode_eq(raw)
+        if profile!=8:raise ProtocolError("Select Custom EQ first")
+        target=encode_eq(profile,[gain if mask&(1<<i) else old for i,old in enumerate(gains)])
+        return raw if target==raw else await self._set_and_verify("mode",target)
+
+    def _preset_mode(self, raw):
+        control=self._identity().control
+        if not control or not control.get("eq") or not isinstance(raw,bytes):raise ProtocolError("Preset unavailable")
+        if len(raw)==1 and self.allowed(control["fields"]["mode"],raw[0]):return raw
+        profile,gains=decode_eq(raw)
+        if profile!=8 or any(gain%5 for gain in gains):raise ProtocolError("Preset requires a verified factory mode or Custom EQ 08")
+        return raw
+
+    async def capture_preset(self):
+        if await self.read("power")!=b"\x01":raise ProtocolError("Soundbar must be awake")
+        return self._preset_mode(await self.read("mode"))
+
+    async def recall_preset(self, raw):
+        """Restore only a verified mode/curve. Preserve freshly observed non-mode controls."""
+        raw=self._preset_mode(raw)
+        control=self._identity().control
+        fields=[field for field in control["fields"] if field!="mode"]
+        before={field:await self.read(field) for field in fields}
+        if before["power"]!=b"\x01" or any(len(value)!=1 for value in before.values()):raise ProtocolError("Incomplete preset baseline")
+        if len(raw)==1:
+            observed=await self.write_scalar("mode",raw[0])
+        else:
+            current=await self.read("mode")
+            if len(current)==1:
+                current=await self.enter_custom()
+            if decode_eq(current)[0]!=8:raise ProtocolError("Select a factory mode then Custom EQ first")
+            observed=current if current==raw else await self._set_and_verify("mode",raw)
+        if observed!=raw:raise WriteUncertain("Preset mode not verified")
+        after={field:await self.read(field) for field in fields}
+        changed={field for field in fields if before[field]!=after[field]}
+        # Same bounded compensation as the accepted ESP transport: only live
+        # volume or brightness, never old values from a saved preset.
+        if changed and changed<={"volume","brightness"}:
+            if any(not self.allowed(control["fields"][field],before[field][0]) for field in changed):raise WriteUncertain("Preset changed an unqualified scalar")
+            for field in ("volume","brightness"):
+                if field in changed:await self.write_scalar(field,before[field][0])
+            after={field:await self.read(field) for field in fields}
+            changed={field for field in fields if before[field]!=after[field]}
+        if changed or await self.read("mode")!=raw:raise WriteUncertain("Preset not fully verified; check soundbar settings")
+        return raw
+
 
 def decode_eq(raw: bytes) -> tuple[int,list[int]]:
     eq = A30["control"]["eq"]
